@@ -408,8 +408,8 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 40px; color: var(-
 
 <script>
 /* ── Configuració ───────────────────────────────────────────────────────────── */
-const APP_VERSION = '1.16.1';
-const BUILD_DATE = '2026-10-01';
+const APP_VERSION = '1.16.2';
+const BUILD_DATE = '2026-10-05';
 const LS_THEME = 'economia_theme';
 const LS_SEL = 'economia_sel';
 const LS_BANKS = 'economia_banks';
@@ -709,7 +709,7 @@ function lastChange(b) {
 
 /* ── Actualitat ─────────────────────────────────────────────────────────────── */
 // Text escrit a mà: cal revisar-lo quan canviï la situació (porta la data a la vista).
-const ACTUALITAT_DATA = '30 de setembre de 2026';
+const ACTUALITAT_DATA = '5 d\'octubre de 2026';
 function actualitatHTML() {
   // "World Economic Outlook (April 2026)" → "edició d'abril del 2026"
   const m = (D.fonts?.infl?.font || '').match(/\((\w+) (\d{4})\)/);
@@ -721,8 +721,9 @@ function actualitatHTML() {
     <p class="muted">Situació a ${ACTUALITAT_DATA}</p>
     <p>Per l'estret d'Ormuz, entre l'Iran i la península Aràbiga, hi passa prop d'<b>una cinquena part del petroli del món</b>.
     Des del març del 2026, amb la guerra amb l'Iran, el trànsit s'ha tallat o reduït molt. L'alto el foc de l'abril no l'ha normalitzat:
-    el pas continua inestable, amb un bloqueig dels EUA i nous atacs a la regió. El petroli Brent ha passat de rondar els 70 $ el juliol a
-    acostar-se als 100 $ el setembre.</p>
+    el pas continua inestable, amb un bloqueig dels EUA i nous atacs a petroliers a la regió (també a principis d'octubre). El petroli Brent,
+    de mitjana mensual (FMI), va passar de 64 $ el gener a més de 100 $ entre el març i el maig, va baixar a uns 84 $ el juny i el juliol i
+    torna a pujar: 88 $ l'agost, i a principis d'octubre torna a cotitzar al voltant dels 100 $.</p>
     <div class="flow">
       <div class="step"><b>🛢️ Petroli més car</b>Menys vaixells poden passar per Ormuz.</div><div class="arr">→</div>
       <div class="step"><b>⛽ Carburants i transport</b>Pugen la benzina, el gasoil i el gas.</div><div class="arr">→</div>
@@ -3373,6 +3374,7 @@ async function init() {
 // Registre de novetats: [versió, data, text]. Les més noves primer. Afegeix-hi una línia cada cop que pugis APP_VERSION
 // amb un canvi que l'usuari pugui notar (text curt i en català, sense tecnicismes).
 const NOVETATS = [
+  ['1.16.2', '2026-10-05', "Actualitat d'Ormuz revisada: el preu del petroli ara coincideix amb les dades de l'FMI i amb la situació de principis d'octubre."],
   ['1.16.0', '2026-10-01', "Aquest avís: ara t'explica què ha canviat des de la teva última visita."],
   ['1.15.0', '2026-10-01', "Inflació: gràfic nou amb la inflació d'Espanya mes a mes, comparada amb la zona euro (INE i Eurostat)."],
   ['1.14.4', '2026-09-30', "Resum: targeta curta d'actualitat amb la pujada de la inflació a Espanya."],
