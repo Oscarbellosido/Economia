@@ -188,6 +188,14 @@ A la pestanya Impostos, `fiscalCCAA()` i `fiscalPaisos()` comparen el que es pag
   entre comunitats és petita: sense això, la comparació enganya. Les diferències grosses són a successions i patrimoni.
 - A mòbil (≤620 px) les taules `.tfisc` es converteixen en fitxes amb l'ajuda de `data-l` a cada `<td>`.
 
+## 8c. Tasca programada mensual i el seu hook
+
+La tasca `economia-revisio-mensual` (dia 4, 10:00) revisa els textos escrits a mà, els publica i afegeix una línia a `NOVETATS`. S'executa sense ningú davant: si demana un permís,
+es queda encallada hores i l'app no la tornarà a llançar mentre consti "running". Per això `.claude/settings.local.json` (ignorat per git) registra el hook
+`scripts/hook-tasca.mjs`, que només actua a les sessions de la tasca (mira si el primer missatge comença per `<scheduled-task name="economia-revisio-mensual"`):
+permet una llista curta d'ordres de git, editar `index.html`, `sw.js` i `CLAUDE.md`, i llegir Economia i `TransVideodades`; denega la resta a l'instant amb una explicació.
+Si la tasca necessita una ordre nova, afegeix-la a `ORDRES` del hook i al prompt de la tasca. Les converses normals no es veuen afectades.
+
 ## 9. Textos d'actualitat (revisar-los!)
 
 El **Resum** (`renderResum()`, pantalla d'entrada) barreja conclusions calculades amb les dades (semàfor,
