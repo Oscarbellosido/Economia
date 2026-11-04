@@ -408,8 +408,8 @@ footer { border-top: 1px solid var(--border); padding: 20px 0 40px; color: var(-
 
 <script>
 /* ── Configuració ───────────────────────────────────────────────────────────── */
-const APP_VERSION = '1.16.2';
-const BUILD_DATE = '2026-10-05';
+const APP_VERSION = '1.16.3';
+const BUILD_DATE = '2026-11-04';
 const LS_THEME = 'economia_theme';
 const LS_SEL = 'economia_sel';
 const LS_BANKS = 'economia_banks';
@@ -709,7 +709,7 @@ function lastChange(b) {
 
 /* ── Actualitat ─────────────────────────────────────────────────────────────── */
 // Text escrit a mà: cal revisar-lo quan canviï la situació (porta la data a la vista).
-const ACTUALITAT_DATA = '5 d\'octubre de 2026';
+const ACTUALITAT_DATA = '4 de novembre de 2026';
 function actualitatHTML() {
   // "World Economic Outlook (April 2026)" → "edició d'abril del 2026"
   const m = (D.fonts?.infl?.font || '').match(/\((\w+) (\d{4})\)/);
@@ -721,22 +721,24 @@ function actualitatHTML() {
     <p class="muted">Situació a ${ACTUALITAT_DATA}</p>
     <p>Per l'estret d'Ormuz, entre l'Iran i la península Aràbiga, hi passa prop d'<b>una cinquena part del petroli del món</b>.
     Des del març del 2026, amb la guerra amb l'Iran, el trànsit s'ha tallat o reduït molt. L'alto el foc de l'abril no l'ha normalitzat:
-    el pas continua inestable, amb un bloqueig dels EUA i nous atacs a petroliers a la regió (també a principis d'octubre). El petroli Brent,
+    el pas continua inestable, amb un bloqueig naval dels EUA i atacs a la regió. A principis de novembre els EUA han tornat a atacar objectius iranians
+    a l'estret, i l'Iran diu que el podria reobrir en dos dies si els EUA accepten les seves condicions; de moment no hi ha cap acord. El petroli Brent,
     de mitjana mensual (FMI), va passar de 64 $ el gener a més de 100 $ entre el març i el maig, va baixar a uns 84 $ el juny i el juliol i
-    torna a pujar: 88 $ l'agost, i a principis d'octubre torna a cotitzar al voltant dels 100 $.</p>
+    ha tornat a pujar: 88 $ l'agost i 102 $ el setembre.</p>
     <div class="flow">
       <div class="step"><b>🛢️ Petroli més car</b>Menys vaixells poden passar per Ormuz.</div><div class="arr">→</div>
       <div class="step"><b>⛽ Carburants i transport</b>Pugen la benzina, el gasoil i el gas.</div><div class="arr">→</div>
       <div class="step"><b>🛒 Més inflació</b>Tot el que es transporta s'encareix.</div><div class="arr">→</div>
       <div class="step"><b>📈 Tipus d'interès</b>${bce && bce.a > bce.de ? `El BCE els va apujar el ${monthLabel(monthX(bce.mes))}, fins al ${pct(bce.a, 2)}.` : 'Els bancs centrals deixen de baixar-los o els apugen.'}</div>
     </div>
-    <p class="sub" style="margin-top:8px">🇪🇸 <b>A Espanya ja es nota:</b> l'avanç de l'IPC de l'INE (29 de setembre) situa la inflació del setembre al <b>4,9 %</b>,
-    per sobre del 4,3 % de l'agost i del 3,5 % del juliol. La inflació subjacent (sense energia ni aliments frescos) és del 3,1 %. L'INE ho atribueix sobretot als
-    <b>carburants</b>, que pugen quan l'any passat baixaven. Alguns analistes, com Juan Ramón Rallo, hi afegeixen que part de la pujada ve d'haver retirat les rebaixes
-    d'impostos d'aquest any: és una opinió, no una xifra de l'INE. Aquest 4,9 % és una dada mensual de l'INE; les taules de l'app són anuals de l'FMI.</p>
-    <p class="sub" style="margin-top:8px">📌 <b>Important:</b> les previsions de l'FMI d'aquesta app són de l'<b>${esc(weo || 'última edició')}</b>. Ja inclouen el primer
-    cop de la crisi (l'FMI va rebaixar el creixement i va apujar la inflació mundial prevista), però <b>no el rebrot de l'estiu</b>.
-    L'FMI en publica una revisió cada octubre; l'app l'agafarà sola a la següent actualització mensual.</p>
+    <p class="sub" style="margin-top:8px">🇪🇸 <b>A Espanya ja es nota:</b> l'avanç de l'IPC de l'INE (30 d'octubre) situa la inflació de l'octubre al <b>4,9 %</b>,
+    la mateixa que el setembre (4,9 %) i per sobre del 4,3 % de l'agost i del 3,5 % del juliol. La inflació subjacent (sense energia ni aliments frescos) es manté al 3,1 %.
+    Els <b>carburants</b>, que havien empès la pujada, aquest mes baixen més que fa un any; en canvi, segons l'INE, pugen més el gas i els combustibles per a la calefacció.
+    Alguns analistes, com Juan Ramón Rallo, hi afegeixen que part de la inflació ve d'haver retirat les rebaixes d'impostos d'aquest any: és una opinió, no una xifra
+    de l'INE. Aquest 4,9 % és una dada mensual de l'INE; les taules de l'app són anuals de l'FMI.</p>
+    <p class="sub" style="margin-top:8px">📌 <b>Important:</b> les previsions de l'FMI d'aquesta app són de l'<b>${esc(weo || 'última edició')}</b>, que ja té en compte
+    els mesos de crisi d'aquest any. L'FMI preveu que l'economia mundial creixi un 3,1 % el 2026 i un 3,4 % el 2027, i que la inflació mundial pugi al 4,7 %
+    abans de baixar al 4,1 % el 2027. Avisa que els riscos són sobretot a la baixa, començant per un agreujament dels conflictes.</p>
   </div>`;
 }
 
@@ -820,7 +822,7 @@ function divulgadorsHTML() {
 
 /* ── 🧭 Resum: què ens espera ───────────────────────────────────────────────── */
 // Conclusions calculades amb les dades (s'actualitzen soles) + context escrit a mà (porta data: RESUM_DATA).
-const RESUM_DATA = '16 de setembre de 2026';
+const RESUM_DATA = '4 de novembre de 2026';
 const artPct = (v, d = 1) => { const t = nf(v, d); return (/^(1|11|8\d*)(,|$)/.test(t) ? "l'" : 'el ') + t + ' %'; };
 const SEM = { good: ['🟢', 'good'], warn: ['🟡', 'warn'], bad: ['🔴', 'bad'] };
 const acum = (c, k, a0, a1) => { let f = 1; for (let a = a0 + 1; a <= a1; a++) { const v = val(c, k, a); if (v == null) return null; f *= 1 + v / 100; } return (f - 1) * 100; };
@@ -938,10 +940,10 @@ function renderResum() {
     <p class="muted">Les xifres s'actualitzen soles cada mes. Els textos de context són de ${RESUM_DATA}. És una interpretació de les dades, no una predicció segura ni un consell d'inversió.</p>
   </div>
   <div class="card sempre" style="border-color:var(--warn)">
-    <h3>⚠️ Actualitat: la inflació d'Espanya puja</h3>
+    <h3>⚠️ Actualitat: la inflació d'Espanya es manté alta</h3>
     <p class="muted">Situació a ${ACTUALITAT_DATA}</p>
-    <p class="sub">Segons l'avanç de l'IPC de l'INE, la inflació del setembre és del <b>4,9 %</b> (4,3 % l'agost i 3,5 % el juliol), sobretot pels <b>carburants</b>,
-    amb la crisi de l'estret d'Ormuz. La subjacent és del 3,1 %. <a href="#inici">Més informació →</a></p>
+    <p class="sub">Segons l'avanç de l'IPC de l'INE, la inflació de l'octubre és del <b>4,9 %</b>, igual que el setembre (4,3 % l'agost i 3,5 % el juliol),
+    amb la crisi de l'estret d'Ormuz encara oberta. La subjacent es manté al 3,1 %. <a href="#inici">Més informació →</a></p>
   </div>
 
   <div class="card">
@@ -1014,7 +1016,7 @@ function renderResum() {
       <p class="sub">• <b>El BCE</b>: si torna a pujar tipus, l'euríbor i les hipoteques ho notaran. <a href="#tipus">Tipus →</a></p>
       <p class="sub">• <b>La prima de risc de França i Itàlia</b>: si es dispara, arrossega la resta de la zona euro. <a href="#deute">Deute →</a></p>
       <p class="sub">• <b>Els bons del Japó i dels EUA</b>, que marquen el preu dels diners a tot el món.</p>
-      <p class="sub">• <b>Les previsions de l'FMI d'octubre</b>, que l'app agafarà sola al novembre.</p>
+      <p class="sub">• <b>Les previsions de l'FMI d'abril</b>, la pròxima edició completa, que l'app agafarà sola.</p>
       <p class="sub">• <b>Si s'actualitzen els trams de l'IRPF</b> als pressupostos. <a href="#impostos">Impostos →</a></p>
     </div>
   </div>
@@ -3374,6 +3376,7 @@ async function init() {
 // Registre de novetats: [versió, data, text]. Les més noves primer. Afegeix-hi una línia cada cop que pugis APP_VERSION
 // amb un canvi que l'usuari pugui notar (text curt i en català, sense tecnicismes).
 const NOVETATS = [
+  ['1.16.3', '2026-11-04', "Actualitat revisada: inflació d'Espanya de l'octubre (4,9 %), situació d'Ormuz a principis de novembre i les noves previsions de l'FMI d'octubre."],
   ['1.16.2', '2026-10-05', "Actualitat d'Ormuz revisada: el preu del petroli ara coincideix amb les dades de l'FMI i amb la situació de principis d'octubre."],
   ['1.16.0', '2026-10-01', "Aquest avís: ara t'explica què ha canviat des de la teva última visita."],
   ['1.15.0', '2026-10-01', "Inflació: gràfic nou amb la inflació d'Espanya mes a mes, comparada amb la zona euro (INE i Eurostat)."],
